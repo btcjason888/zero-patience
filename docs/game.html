@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1b1915">
+    <title>四人寢室｜忍耐值歸零</title>
+    <script type="module" crossorigin src="./assets/game-CSGZvk2k.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/saves-DzDg-wll.js">
+    <link rel="stylesheet" crossorigin href="./assets/saves-B_oN7hOy.css">
+  </head>
+  <body>
+    <main class="game">
+      <section class="stage" aria-label="宿舍第一人稱畫面">
+        <div class="view" id="view" tabindex="0" aria-label="第一人稱視角" aria-describedby="look-help"></div>
+        <header class="stage-hud" aria-label="遊戲狀態">
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="遊戲選單" aria-expanded="false" aria-controls="game-menu">
+            <i></i><i></i><i></i>
+          </button>
+          <div class="meters">
+            <div class="stat patience">
+              <div class="stat-label"><span id="patience-label">忍耐值</span><output id="patience-value">50／50</output></div>
+              <meter id="patience" min="0" max="50" value="50" aria-labelledby="patience-label"></meter>
+            </div>
+            <div class="stat energy">
+              <div class="stat-label"><span id="energy-label">精神值</span><output id="energy-value">50／50</output></div>
+              <meter id="energy" min="0" max="50" value="50" aria-labelledby="energy-label"></meter>
+            </div>
+          </div>
+          <button class="achievement-button" id="achievements-toggle" aria-haspopup="dialog" type="button" disabled>
+            本局成就 <span id="achievement-count">0／3</span>
+            <span class="achievement-particles" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </span>
+          </button>
+          <div class="stage-clock">
+            <span class="place" id="scene-place">四人寢室</span>
+            <time id="room-time" datetime="07:00">07:00</time>
+          </div>
+        </header>
+
+        <nav class="game-menu story-panel" id="game-menu" aria-label="遊戲設定" hidden>
+          <button class="choice-button" id="sound" type="button" aria-pressed="true" disabled>關閉音效</button>
+          <button class="choice-button" id="reset-view" type="button" disabled>回到初始視角</button>
+          <a class="choice-button" href="./index.html">回主選單</a>
+        </nav>
+
+        <div class="alarm-cue" id="alarm-cue" hidden>
+          <div class="alarm-lines" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <span class="alarm-caption" aria-label="鬧鈴聲">叮鈴鈴！</span>
+        </div>
+
+        <section class="choices story-panel" id="alarm-options" aria-labelledby="alarm-question" hidden>
+          <h1 id="alarm-question" tabindex="-1">怎麼處理鬧鐘？</h1>
+          <button class="choice-button" type="button" data-alarm-choice="snooze">貪睡，蒙頭繼續睡</button>
+          <button class="choice-button" type="button" data-alarm-choice="wake">關鬧鐘，叫醒室友</button>
+          <button class="choice-button" type="button" data-alarm-choice="gag">RPG 惡搞分支</button>
+        </section>
+
+        <div class="wake-swipe" id="wake-swipe" aria-hidden="true" hidden></div>
+        <div class="wake-cue" id="wake-cue" aria-hidden="true" hidden>唰！</div>
+        <div class="dialogue story-panel" id="dialogue" role="status" hidden>
+          <span class="scene-label">室友</span>
+          <p>「我醒了啦！」</p>
+        </div>
+        <button class="door-target" id="door-target" type="button" hidden>寢室木門</button>
+        <section class="choices door-options story-panel" id="door-options" aria-labelledby="door-label" hidden>
+          <h2 id="door-label">寢室木門</h2>
+          <button class="choice-button" id="leave-dorm" type="button">
+            <canvas id="door-icon" width="96" height="96" aria-hidden="true"></canvas>
+            <span id="door-choice-label"></span>
+          </button>
+        </section>
+        <div class="time-cut" id="time-cut" role="status" hidden><p id="time-line"></p></div>
+
+        <div class="gag-cue comic-cue" id="gag-cue" aria-hidden="true" hidden>砰！</div>
+        <section class="scene-cut" id="gag-arrest" aria-label="惡搞分支結局" hidden>
+          <div class="story-panel scene-card">
+            <p class="scene-label" role="status">校安人員已到場</p>
+            <p class="arrest-line">「同學，你只是想關鬧鐘，對吧？」</p>
+            <div class="gag-result" id="gag-result" hidden>
+              <h2>開始即結束</h2>
+              <p>你/妳的忍耐值未通過考驗</p>
+              <div class="scene-actions">
+                <button class="choice-button" id="gag-replay" type="button">重玩宿舍</button>
+                <a class="choice-button" href="./index.html">回主選單</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="scene-cut" id="campus-entry" aria-label="校園道路" hidden>
+          <div class="story-panel scene-card">
+            <p class="scene-label">第二幕</p>
+            <h2 id="campus-title" tabindex="-1">校園道路</h2>
+            <p id="campus-route"></p>
+            <a class="choice-button" href="./index.html">回主選單</a>
+          </div>
+        </section>
+        <p class="achievement-toast story-panel" id="achievement-toast" role="status" hidden>
+          <span>成就達成</span><strong></strong>
+        </p>
+        <p class="loading" id="scene-status" role="status">正在載入宿舍…</p>
+      </section>
+      <footer class="game-footer">
+        <p id="look-help">拖曳畫面或使用方向鍵轉頭</p>
+        <p class="notice" id="game-notice" role="status" hidden></p>
+      </footer>
+    </main>
+    <dialog class="achievements story-panel" id="achievements" aria-labelledby="achievements-title">
+      <h2 id="achievements-title">本局成就</h2>
+      <ul class="achievement-list">
+        <li data-title="早八已讀不回"><span>早八已讀不回</span><span class="achievement-status">未達成</span></li>
+        <li data-title="好室友"><span>好室友</span><span class="achievement-status">未達成</span></li>
+        <li data-title="開始即結束"><span>開始即結束</span><span class="achievement-status">未達成</span></li>
+      </ul>
+      <button class="choice-button" id="achievements-close" type="button">返回遊戲</button>
+    </dialog>
+  </body>
+</html>
