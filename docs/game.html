@@ -4,12 +4,40 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1b1915">
-    <title>四人寢室｜忍耐值歸零</title>
-    <script type="module" crossorigin src="./assets/game-CSGZvk2k.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/saves-DzDg-wll.js">
-    <link rel="stylesheet" crossorigin href="./assets/saves-B_oN7hOy.css">
+    <title>遊戲｜忍耐值歸零</title>
+    <script type="module" crossorigin src="./assets/game-C0fc2hDt.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/saves-CYkTLvIe.js">
+    <link rel="stylesheet" crossorigin href="./assets/saves-Bw13gqao.css">
   </head>
   <body>
+    <svg class="badge-library" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="badge-collection" viewBox="0 0 48 48">
+        <path d="M10 7h24v7H15v23h-5zm9 11h20v23H19z" fill="currentColor"/>
+        <path d="M23 25h12m-12 7h8" fill="none" stroke="var(--badge-accent, #18181b)" stroke-width="3"/>
+      </symbol>
+      <symbol id="badge-snooze" viewBox="0 0 48 48">
+        <path d="m24 1 5 8 8-5 1 9 8 2-4 8 5 6-8 4-1 10-8-3-6 7-7-7-8 3-1-10-7-4 5-6-3-8 8-2 1-9 8 5z" fill="var(--badge-accent)" stroke="currentColor" stroke-width="2.5"/>
+        <path d="m14 13-5 4 3 4 5-4zm20 0-3 4 5 4 3-4zM14 23l5-5h10l5 5v10l-5 5H19l-5-5z" fill="currentColor"/>
+        <path d="M24 21v7l5 3" fill="none" stroke="var(--badge-accent)" stroke-width="3" stroke-linecap="square"/>
+      </symbol>
+      <symbol id="badge-roommate" viewBox="0 0 48 48">
+        <path d="M7 24h8v17H7zm11 1 7-8 4-11 5 2 2 5-2 10h7l4 5-5 13H18z" fill="currentColor"/>
+        <path d="m6 11 9 4m1-12 5 8" fill="none" stroke="currentColor" stroke-width="3"/>
+      </symbol>
+      <symbol id="badge-ending" viewBox="0 0 48 48">
+        <path d="M12 4h24l8 8v24l-8 8H12l-8-8V12z" fill="currentColor"/>
+        <path d="M16 16l16 16m0-16L16 32" stroke="var(--badge-accent)" stroke-width="5"/>
+      </symbol>
+      <symbol id="badge-hero" viewBox="0 0 48 48">
+        <path d="M5 5h38v22l-5 9-14 9-14-9-5-9z" fill="currentColor"/>
+        <path d="m27 9-13 17h9l-2 13 14-18h-9z" fill="var(--badge-accent)"/>
+      </symbol>
+      <symbol id="badge-milk" viewBox="0 0 48 48">
+        <path d="m24 16 7-13 6 3-5 10zm-13 4h26l-5 24H16z" fill="currentColor"/>
+        <path d="M8 15h32v8H8z" fill="var(--badge-accent)" stroke="currentColor" stroke-width="3"/>
+        <path d="M19 31h10m-9 5h8" stroke="var(--badge-accent)" stroke-width="2.5"/>
+      </symbol>
+    </svg>
     <main class="game">
       <section class="stage" aria-label="宿舍第一人稱畫面">
         <div class="view" id="view" tabindex="0" aria-label="第一人稱視角" aria-describedby="look-help"></div>
@@ -20,18 +48,18 @@
           <div class="meters">
             <div class="stat patience">
               <div class="stat-label"><span id="patience-label">忍耐值</span><output id="patience-value">50／50</output></div>
-              <meter id="patience" min="0" max="50" value="50" aria-labelledby="patience-label"></meter>
+              <meter class="screen-reader" id="patience" min="0" max="50" value="50" aria-labelledby="patience-label"></meter>
+              <div class="stat-track" aria-hidden="true"><div class="stat-fill" id="patience-fill"></div></div>
             </div>
             <div class="stat energy">
               <div class="stat-label"><span id="energy-label">精神值</span><output id="energy-value">50／50</output></div>
-              <meter id="energy" min="0" max="50" value="50" aria-labelledby="energy-label"></meter>
+              <meter class="screen-reader" id="energy" min="0" max="50" value="50" aria-labelledby="energy-label"></meter>
+              <div class="stat-track" aria-hidden="true"><div class="stat-fill" id="energy-fill"></div></div>
             </div>
           </div>
           <button class="achievement-button" id="achievements-toggle" aria-haspopup="dialog" type="button" disabled>
-            本局成就 <span id="achievement-count">0／3</span>
-            <span class="achievement-particles" aria-hidden="true">
-              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-            </span>
+            <svg class="achievement-mark" viewBox="0 0 48 48" aria-hidden="true"><use href="#badge-collection"/></svg>
+            <span>本局成就</span><span id="achievement-count">0／5</span>
           </button>
           <div class="stage-clock">
             <span class="place" id="scene-place">四人寢室</span>
@@ -40,6 +68,7 @@
         </header>
 
         <nav class="game-menu story-panel" id="game-menu" aria-label="遊戲設定" hidden>
+          <button class="choice-button" id="fullscreen" type="button">全螢幕</button>
           <button class="choice-button" id="sound" type="button" aria-pressed="true" disabled>關閉音效</button>
           <button class="choice-button" id="reset-view" type="button" disabled>回到初始視角</button>
           <a class="choice-button" href="./index.html">回主選單</a>
@@ -61,10 +90,12 @@
 
         <div class="wake-swipe" id="wake-swipe" aria-hidden="true" hidden></div>
         <div class="wake-cue" id="wake-cue" aria-hidden="true" hidden>唰！</div>
-        <div class="dialogue story-panel" id="dialogue" role="status" hidden>
+        <div class="dialogue story-panel" id="dialogue" hidden>
           <span class="scene-label">室友</span>
-          <p>「我醒了啦！」</p>
+          <p class="dialogue-copy" aria-hidden="true"></p>
+          <button class="dialogue-reveal" type="button">顯示全文</button>
         </div>
+        <span class="screen-reader" id="dialogue-announcement" role="status" aria-atomic="true"></span>
         <button class="door-target" id="door-target" type="button" hidden>寢室木門</button>
         <section class="choices door-options story-panel" id="door-options" aria-labelledby="door-label" hidden>
           <h2 id="door-label">寢室木門</h2>
@@ -79,7 +110,11 @@
         <section class="scene-cut" id="gag-arrest" aria-label="惡搞分支結局" hidden>
           <div class="story-panel scene-card">
             <p class="scene-label" role="status">校安人員已到場</p>
-            <p class="arrest-line">「同學，你只是想關鬧鐘，對吧？」</p>
+            <div class="arrest-dialogue" id="arrest-dialogue">
+              <span class="scene-label">校安</span>
+              <p class="dialogue-copy arrest-line">「同學，你只是想關鬧鐘，對吧？」</p>
+              <button class="dialogue-reveal" type="button">顯示全文</button>
+            </div>
             <div class="gag-result" id="gag-result" hidden>
               <h2>開始即結束</h2>
               <p>你/妳的忍耐值未通過考驗</p>
@@ -91,17 +126,76 @@
           </div>
         </section>
 
-        <section class="scene-cut" id="campus-entry" aria-label="校園道路" hidden>
+        <div class="campus-flash" id="campus-flash" aria-hidden="true" hidden></div>
+        <div class="campus-comic" id="campus-comic" aria-hidden="true" hidden></div>
+        <div class="campus-shade" id="campus-shade" aria-hidden="true"></div>
+        <button class="stall-target" type="button" data-stall="01" hidden><span>1 號門</span></button>
+        <button class="stall-target" type="button" data-stall="02" hidden><span>2 號門</span></button>
+        <button class="stall-target" type="button" data-stall="03" hidden><span>3 號門</span></button>
+        <section class="choices story-panel" id="restroom-options" aria-labelledby="restroom-question" hidden>
+          <h2 id="restroom-question" tabindex="-1">三間都沒沖水，怎麼辦？</h2>
+          <button class="choice-button" type="button" data-restroom-choice="flush">幫忙沖水</button>
+          <button class="choice-button" type="button" data-restroom-choice="holdBreath">捏鼻子硬上</button>
+        </section>
+        <section class="scene-cut" id="court-start" aria-labelledby="court-start-title" hidden>
           <div class="story-panel scene-card">
-            <p class="scene-label">第二幕</p>
-            <h2 id="campus-title" tabindex="-1">校園道路</h2>
-            <p id="campus-route"></p>
-            <a class="choice-button" href="./index.html">回主選單</a>
+            <h2 id="court-start-title">第四幕｜籃球比賽</h2>
+            <button class="choice-button" id="court-start-button" type="button">開始球賽</button>
           </div>
         </section>
-        <p class="achievement-toast story-panel" id="achievement-toast" role="status" hidden>
-          <span>成就達成</span><strong></strong>
-        </p>
+        <section class="choices story-panel" id="court-offer" aria-labelledby="court-offer-title" hidden>
+          <h2 id="court-offer-title" tabindex="-1">暫停時間</h2>
+          <button class="choice-button" type="button" data-court-choice="towel">接毛巾</button>
+          <button class="choice-button" type="button" data-court-choice="water">喝水</button>
+          <button class="choice-button" type="button" data-court-choice="both">兩樣都拿</button>
+        </section>
+        <section class="choices story-panel" id="court-decision" aria-labelledby="court-decision-title" hidden>
+          <h2 id="court-decision-title" tabindex="-1">最後一球，怎麼辦？</h2>
+          <button class="choice-button" type="button" data-court-choice="player">憋住，我來投</button>
+          <button class="choice-button" type="button" data-court-choice="teammate">請隊友換我下場</button>
+        </section>
+        <div class="court-score-sides" id="court-score-sides" aria-hidden="true" hidden>
+          <span class="court-score-home">我方</span>
+          <span class="court-score-away">對手</span>
+        </div>
+        <p class="screen-reader" id="court-score-live" aria-live="polite"></p>
+        <div class="court-shutter" id="court-shutter" aria-hidden="true" hidden><span></span></div>
+        <div class="court-confetti" id="court-confetti" aria-hidden="true" hidden></div>
+        <div class="court-headline" id="court-headline" role="status" hidden>
+          <strong id="court-headline-title"></strong>
+          <small id="court-headline-subtitle" hidden></small>
+        </div>
+        <section class="court-result story-panel" id="court-result" aria-labelledby="court-result-title" hidden>
+          <h2 class="screen-reader" id="court-result-title" tabindex="-1"></h2>
+          <p id="court-final-stats"></p>
+          <p id="court-final-titles"></p>
+          <a class="choice-button" id="court-exit" href="./index.html">回主選單</a>
+        </section>
+        <section class="scene-cut" id="court-entry" aria-labelledby="court-title" hidden>
+          <div class="story-panel scene-card">
+            <h2 id="court-title" tabindex="-1">球場載入中斷</h2>
+            <p id="court-error-message"></p>
+            <div class="scene-actions">
+              <button class="choice-button" id="court-retry" type="button">重新載入球場</button>
+              <a class="choice-button" href="./index.html">回主選單</a>
+            </div>
+          </div>
+        </section>
+        <section class="scene-cut" id="campus-entry" aria-labelledby="campus-title" hidden>
+          <div class="story-panel scene-card">
+            <p class="scene-label">第二幕</p>
+            <h2 id="campus-title" tabindex="-1"></h2>
+            <p id="campus-route"></p>
+            <div class="scene-actions">
+              <button class="choice-button" id="campus-replay" type="button">再試一次</button>
+              <a class="choice-button" href="./index.html">回主選單</a>
+            </div>
+          </div>
+        </section>
+        <div class="achievement-toast story-panel" id="achievement-toast" role="status" hidden>
+          <span class="badge-sticker" aria-hidden="true"><svg viewBox="0 0 48 48"><use id="achievement-toast-icon" href="#badge-collection"/></svg></span>
+          <span class="achievement-toast-copy"><span>成就解鎖！</span><strong></strong></span>
+        </div>
         <p class="loading" id="scene-status" role="status">正在載入宿舍…</p>
       </section>
       <footer class="game-footer">
@@ -112,9 +206,11 @@
     <dialog class="achievements story-panel" id="achievements" aria-labelledby="achievements-title">
       <h2 id="achievements-title">本局成就</h2>
       <ul class="achievement-list">
-        <li data-title="早八已讀不回"><span>早八已讀不回</span><span class="achievement-status">未達成</span></li>
-        <li data-title="好室友"><span>好室友</span><span class="achievement-status">未達成</span></li>
-        <li data-title="開始即結束"><span>開始即結束</span><span class="achievement-status">未達成</span></li>
+        <li data-title="早八已讀不回"><span class="badge-sticker" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#badge-snooze"/></svg></span><span>早八已讀不回</span><span class="achievement-status">未達成</span></li>
+        <li data-title="好室友"><span class="badge-sticker" data-tone="green" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#badge-roommate"/></svg></span><span>好室友</span><span class="achievement-status">未達成</span></li>
+        <li data-title="開始即結束"><span class="badge-sticker" data-tone="red" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#badge-ending"/></svg></span><span>開始即結束</span><span class="achievement-status">未達成</span></li>
+        <li data-title="宿舍英雄"><span class="badge-sticker" data-tone="red" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#badge-hero"/></svg></span><span>宿舍英雄</span><span class="achievement-status">未達成</span></li>
+        <li data-title="本場 MVP：大冰奶"><span class="badge-sticker" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#badge-milk"/></svg></span><span>本場 MVP：大冰奶</span><span class="achievement-status">未達成</span></li>
       </ul>
       <button class="choice-button" id="achievements-close" type="button">返回遊戲</button>
     </dialog>
