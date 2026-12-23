@@ -4,26 +4,66 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#1b1915">
-    <title>忍耐值歸零</title>
-    <script type="module" crossorigin src="./assets/index-qJMDqBtw.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/saves-Biyt9JFy.js">
-    <link rel="stylesheet" crossorigin href="./assets/saves-Bw13gqao.css">
+    <title>忍耐值歸零</title>
+    <script type="module" crossorigin src="./assets/index-Dq4VCdH5.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/saves-BdXinb3-.js">
+    <link rel="stylesheet" crossorigin href="./assets/saves-xw7dbrTR.css">
   </head>
   <body class="start-page">
     <main class="start-card story-panel">
       <p class="scene-label">第一幕・四人寢室</p>
       <h1>忍耐值歸零</h1>
-      <form id="player-form">
-        <label class="nickname-label" for="nickname">玩家暱稱</label>
-        <input class="nickname-input" id="nickname" name="nickname" autocomplete="nickname"
-               maxlength="24" required aria-describedby="start-status">
-        <div class="start-actions">
-          <button class="choice-button" id="new-game" type="submit" disabled>開始遊戲</button>
-          <button class="choice-button" id="continue-game" type="submit" hidden>繼續遊戲</button>
+      <form id="player-form" hidden>
+        <div id="profiles">
+          <label class="nickname-label" for="profile">本機玩家</label>
+          <select id="profile" class="nickname-input"></select>
         </div>
+        <div id="new-player">
+          <label class="nickname-label" for="nickname">新玩家暱稱</label>
+          <input class="nickname-input" id="nickname" maxlength="24" autocomplete="nickname" placeholder="可同名，系統會分配不同編號">
+        </div>
+        <label class="nickname-label" id="pin-label" for="pin">六位數 PIN</label>
+        <input class="nickname-input" id="pin" type="password" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric" autocomplete="off">
+        <div id="repeat">
+          <label class="nickname-label" for="again">再次輸入 PIN</label>
+          <input class="nickname-input" id="again" type="password" pattern="[0-9]{6}" maxlength="6" inputmode="numeric" autocomplete="off">
+        </div>
+        <button class="choice-button" id="unlock" type="submit">建立玩家</button>
+        <p class="small-print">請使用遊戲專用 PIN。玩家名單只留在這個瀏覽器，清除網站資料前請保存完整玩家編號。</p>
+        <button id="recover" class="text-button" type="button">使用完整玩家編號登入</button>
+        <input class="nickname-input" id="player-id" placeholder="32 位玩家編號" aria-label="完整玩家編號" maxlength="32" autocomplete="off" hidden>
       </form>
-      <a class="court-preview-link" href="./court-preview.html">直接試玩第四幕</a>
+      <section id="home" hidden>
+        <div class="identity"><strong id="who"></strong><button class="text-button" id="switch">登出換人</button></div>
+        <details><summary>查看完整玩家編號</summary><code id="account"></code></details>
+        <div class="start-actions">
+          <button class="choice-button" id="new-game">開始新遊戲</button>
+          <button class="choice-button" id="continue-game" hidden>繼續遊戲</button>
+          <button class="choice-button" id="history">個人存檔紀錄</button>
+        </div>
+        <p class="small-print">共用電腦請記得登出。登入有效期為一小時。</p>
+      </section>
+      <section id="library" hidden>
+        <div class="identity"><h2>個人存檔紀錄</h2><button class="text-button" id="back">回主選單</button></div>
+        <p class="scene-label" id="owner"></p>
+        <div id="records"></div>
+      </section>
       <p class="notice" id="start-status" role="status" hidden></p>
+      <a class="court-preview-link" href="./court-preview.html">直接試玩第四幕</a>
     </main>
+    <dialog id="remove" class="story-panel" aria-labelledby="remove-title">
+      <form id="confirm">
+        <h2 id="remove-title">刪除這筆存檔？</h2>
+        <p id="target"></p>
+        <p>會一併刪除雲端與本機進度，遊戲內無法復原。</p>
+        <label class="nickname-label" for="verify">重新輸入六位數 PIN 確認</label>
+        <input class="nickname-input" type="password" id="verify" inputmode="numeric" autocomplete="off" maxlength="6" pattern="[0-9]{6}" required>
+        <div class="pair">
+          <button type="button" class="text-button" id="cancel">取消</button>
+          <button type="submit" class="choice-button danger">確認刪除</button>
+        </div>
+        <p role="alert" class="notice" id="failure"></p>
+      </form>
+    </dialog>
   </body>
 </html>
